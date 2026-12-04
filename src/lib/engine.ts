@@ -1,11 +1,23 @@
 import { PGlite } from '@electric-sql/pglite'
 import { translate } from '../oracle/translate'
-import type { Lesson, Outcome } from '../model/types'
+import type { Lesson, Outcome, TableSchema } from '../model/types'
 
 export async function openDb(fixtureSql: string): Promise<PGlite> {
   const db = new PGlite()
   await db.exec(fixtureSql)
   return db
+}
+
+export async function readSchema(db: PGlite): Promise<TableSchema[]> {
+  const r = await db.query<{ table_name: string; column_name: string; data_type: string }>(
+    "select table_name, column_name, data_type from information_schema.columns where table_schema = 'public' order by table_name, ordinal_position",
+  )
+  const out: TableSchema[] = []
+  for (const c of r.rows) {
+    if (out.at(-1)?.table !== c.table_name) out.push({ table: c.table_name, cols: [] })
+    out.at(-1)!.cols.push({ name: c.column_name, type: c.data_type })
+  }
+  return out
 }
 
 // Course is read-only: SELECT/WITH only, so a lesson DB can never be broken by the learner.

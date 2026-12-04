@@ -11,5 +11,9 @@ import { M10 } from './m10-strings'
 import { M11 } from './m11-json'
 import { M12 } from './m12-lateral'
 import { M8 } from './m8-hierarchy'
+import { P1 } from './p1-shop'
+import { P2 } from './p2-hr'
+import { P3 } from './p3-events'
+import { P4 } from './p4-interview'
 
-export const LESSONS: Lesson[] = [...M1, ...M2, ...M3, ...M4, ...M5, ...M6, ...M7, ...M8, ...M9, ...M10, ...M11, ...M12]
+export const LESSONS: Lesson[] = [...M1, ...M2, ...M3, ...M4, ...M5, ...M6, ...M7, ...M8, ...M9, ...M10, ...M11, ...M12, ...P1, ...P2, ...P3, ...P4]
