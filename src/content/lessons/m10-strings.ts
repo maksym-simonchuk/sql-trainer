@@ -72,4 +72,37 @@ export const M10: Lesson[] = [
     hints: ['order_date + 7 as due'],
     oracleNote: 'В Oracle DATE містить і час (до секунди); при порівнянні «по дню» використовуйте TRUNC(date).',
   },
+  {
+    id: 'date-diff',
+    module,
+    title: 'Скільки днів між датами',
+    fixture: 'sodu',
+    theory: 'Різниця двох дат — число днів: date \'2026-04-10\' - order_date. Літерал дати пишуть як DATE \'YYYY-MM-DD\'.',
+    example: `select id, date '2026-04-10' - order_date as d
+  from guard_orders;`,
+    task: 'Для нарядів org_id = 4 виведіть id і days — скільки днів від order_date до 2026-04-10. Сортування за id.',
+    starter: `select id, order_date
+  from guard_orders
+ where org_id = 4
+ order by id`,
+    solution: `select id, date '2026-04-10' - order_date as days from guard_orders where org_id = 4 order by id`,
+    orderSensitive: true,
+    hints: ["date '2026-04-10' - order_date as days"],
+  },
+  {
+    id: 'extract-month',
+    module,
+    title: 'EXTRACT: місяць і SUM по ньому',
+    fixture: 'sodu',
+    theory: 'EXTRACT(MONTH FROM дата) повертає номер місяця. Групувати треба за тим самим виразом; SUM ігнорує NULL.',
+    example: `select extract(year from order_date) as y, count(*) as cnt
+  from guard_orders
+ group by extract(year from order_date);`,
+    task: 'Для кожного місяця (mon — номер) виведіть total — суму persons_number нарядів. Сортування за mon.',
+    starter: `select order_date, persons_number
+  from guard_orders`,
+    solution: `select extract(month from order_date) as mon, sum(persons_number) as total from guard_orders group by extract(month from order_date) order by mon`,
+    orderSensitive: true,
+    hints: ['group by extract(month from order_date)'],
+  },
 ]
