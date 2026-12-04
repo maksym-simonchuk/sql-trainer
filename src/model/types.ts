@@ -19,3 +19,5 @@ export type Outcome = { ok: true; result: RunResult } | { ok: false; error: stri
 export type Verdict = 'pass' | 'fail' | null
 
 export type LessonGroup = { module: string; items: { lesson: Lesson; idx: number }[] }
+
+export type TableSchema = { table: string; cols: { name: string; type: string }[] }
